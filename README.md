@@ -1,50 +1,65 @@
-# Welcome to your Expo app 👋
+# React Native Assignment - Simple Task App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple Todo app built with React Native + Expo (Expo Router), including task list and task detail screens.
 
-## Get started
+## Features
 
-1. Install dependencies
+- View task list with title and status (`Done` / `Not Done`)
+- Add new task
+- Toggle task status
+- Delete task
+- Tap a task to view detail
+- Detail page shows title, status, and description
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- React Native
+- Expo
+- Expo Router (stack navigation)
+- TypeScript
 
-   ```bash
-   npx expo start
-   ```
+## Run the Project
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Install dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Start Expo:
 
-## Learn more
+```bash
+npm run start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Run on device/emulator:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Press `i` for iOS simulator
+- Press `a` for Android emulator
+- Or scan QR code with Expo Go
 
-## Join the community
+## Project Structure
 
-Join our community of developers creating universal apps.
+```text
+app/
+  _layout.tsx          # Stack configuration and provider wrapper
+  index.tsx            # Task list screen
+  task/[id].tsx        # Task detail screen
+features/
+  task/
+    components/
+      TaskItem.tsx     # Reusable task item component
+    context/
+      TasksContext.tsx # In-memory task state and actions
+    types/
+      task.ts          # Task type definition
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Data Handling
+
+- Tasks are stored in memory using `useState` (no backend).
+- Task fields:
+  - `id`
+  - `title`
+  - `description`
+  - `status`
